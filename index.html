@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f39292;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .calculator {
+            background-color: #dbb0b0;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            /* Lebar kalkulator */
+        }
+
+        #display {
+            width: 100%;
+            height: 50px;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-align: right;
+            padding: 10px;
+            border: none;
+            background: #6e2d2d;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .buttons button {
+            padding: 15px;
+            font-size: 1.1em;
+            background-color: #6e2d2d;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .buttons button:hover {
+            background-color: #643030;
+        }
+
+        .history {
+            background-color: #643030;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history h2 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .history ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .history li {
+            padding: 5px 0;
+            border-bottom: 1px solid #444;
+            font-size: 0.9em;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" disabled>
+
+        <div class="buttons">
+            <button onclick="clearDisplay()">AC</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button onclick="appendValue('(')">(</button>
+            <button onclick="appendValue(')')">)</button>
+            <button onclick="appendValue('/')">/</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="appendValue('*')">×</button>
+            <button onclick="appendValue('Math.sqrt(')">√</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('-')">-</button>
+            <button onclick="appendValue('Math.cbrt(')">∛</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('+')">+</button>
+            <button onclick="appendValue('!')">n!</button>
+
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+            <button onclick="appendValue('Math.sin(')">sin</button>
+            <button onclick="appendValue('Math.cos(')">cos</button>
+            <button onclick="appendValue('Math.tan(')">tan</button>
+
+            <button style="grid-column: span 5; background-color: rgb(87, 31, 31);" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <div class="history">
+        <h2>History</h2>
+        <ul id="historyList"></ul>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+        let historyList = document.getElementById("historyList");
+
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function factorial(n) {
+            return n <= 1 ? 1 : n * factorial(n - 1);
+        }
+
+        function calculate() {
+            try {
+                let expression = display.value.replace(/(\d+)!/g, (_, n) => factorial(parseInt(n)));
+                let result = eval(expression);
+                historyList.innerHTML = `<li>${display.value} = ${result}</li>` + historyList.innerHTML;
+                display.value = result;
+            } catch {
+                display.value = "Error";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
